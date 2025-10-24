@@ -46,11 +46,9 @@ module Riscv_CPU (
    assign funct7 = instruction[31:25];
 	 
 // ========== ETAPA 1: FETCH (IF) ==========
-   
-	assign pc_next = pc_out + 4;
 	
    Program_Counter PC (
-       .pc_in(pc_next),      // Por ahora solo PC+4 (sin branches)
+       // .pc_in(pc_out),       Por ahora solo PC+4 (sin branches)
        .clk(clk),
        .rst(rst),
        .pc_out(pc_out)

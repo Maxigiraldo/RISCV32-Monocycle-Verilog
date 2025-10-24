@@ -10,7 +10,7 @@ cModel Technology
 Z0 dC:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/simulation/questa
 vALU_Control
 Z1 DXx6 sv_std 3 std 0 22 AD7iAPLo6nTIKk<N0eo=D3
-Z2 !s110 1760740004
+Z2 !s110 1760996734
 !i10b 1
 !s100 WI?04D_gf`dO2dEY9Zk]d1
 IRkGe^Zd]zeYJ<1>0Z;ISH3
@@ -26,7 +26,7 @@ Z4 OV;L;10.5b;63
 r1
 !s85 0
 31
-Z5 !s108 1760740004.000000
+Z5 !s108 1760996734.000000
 !s107 C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/ALU_Control.sv|
 !s90 -reportprogress|300|-sv|-work|work|+incdir+C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM|C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/ALU_Control.sv|
 !i113 1
@@ -36,7 +36,7 @@ Z8 tCvgOpt 0
 n@a@l@u_@control
 vALU_Module
 R1
-Z9 !s110 1760740002
+Z9 !s110 1760996732
 !i10b 1
 !s100 gMaLXoePL^MGN;@O_?WNj2
 ImkHZSEM3^fkA^Og<Vink]0
@@ -52,7 +52,7 @@ R4
 r1
 !s85 0
 31
-Z10 !s108 1760740002.000000
+Z10 !s108 1760996732.000000
 !s107 C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/ALU_Module.sv|
 !s90 -reportprogress|300|-sv|-work|work|+incdir+C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM|C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/ALU_Module.sv|
 !i113 1
@@ -62,7 +62,7 @@ R8
 n@a@l@u_@module
 vControl_Unit
 R1
-Z11 !s110 1760740003
+R2
 !i10b 1
 !s100 >RnngQl5z923P3k8WbbbF2
 IYG[o]TFYK4H]6d@VECRRU2
@@ -78,7 +78,7 @@ R4
 r1
 !s85 0
 31
-Z12 !s108 1760740003.000000
+Z11 !s108 1760996733.000000
 !s107 C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Control_Unit.sv|
 !s90 -reportprogress|300|-sv|-work|work|+incdir+C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM|C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Control_Unit.sv|
 !i113 1
@@ -88,7 +88,7 @@ R8
 n@control_@unit
 vhex7seg
 R1
-R11
+Z12 !s110 1760996733
 !i10b 1
 !s100 _mED]z<FN_WeVTk9J4PCT1
 Ig^izfEQT0SYnQReT9XZR[2
@@ -104,7 +104,7 @@ R4
 r1
 !s85 0
 31
-R12
+R11
 !s107 C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/hex7seg.sv|
 !s90 -reportprogress|300|-sv|-work|work|+incdir+C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM|C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/hex7seg.sv|
 !i113 1
@@ -113,7 +113,7 @@ R7
 R8
 vImm_generator
 R1
-R11
+R12
 !i10b 1
 !s100 Y5HOhCJkdlVWIEG4SkQ<N2
 I]IZ1zAjX8YK=bn@MAOW392
@@ -129,7 +129,7 @@ R4
 r1
 !s85 0
 31
-R12
+R10
 !s107 C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Imm_generator.sv|
 !s90 -reportprogress|300|-sv|-work|work|+incdir+C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM|C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Imm_generator.sv|
 !i113 1
@@ -181,7 +181,7 @@ R4
 r1
 !s85 0
 31
-R12
+R5
 !s107 C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/mux2to1.sv|
 !s90 -reportprogress|300|-sv|-work|work|+incdir+C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM|C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/mux2to1.sv|
 !i113 1
@@ -192,13 +192,13 @@ vProgram_Counter
 R1
 R9
 !i10b 1
-!s100 BoiC]:KD>o]Ji9z;cdbWR0
-IFAcAM;l@b<G2OZQ3l7CU?1
+!s100 D5:dn>5BaG9_f<DiEcPH42
+IQg`K]:c29V8BD[=HjAlCD2
 R3
 !s105 Program_Counter_sv_unit
 S1
 R0
-w1760739547
+w1760743600
 8C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Program_Counter.sv
 FC:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Program_Counter.sv
 L0 1
@@ -216,7 +216,7 @@ R8
 n@program_@counter
 vRegister_Unit
 R1
-R11
+R9
 !i10b 1
 !s100 9BlfY5[Ea>VQ]>^0D4Jl;1
 IXEGAQ`CkzK?UUnSJTM=6l1
@@ -242,15 +242,15 @@ R8
 n@register_@unit
 vRiscv_CPU
 R1
-R11
+R12
 !i10b 1
-!s100 AIhF:6V8cD^PDG>3>kjib0
-IM2?NWWL1k:R_YX4kaPYzX2
+!s100 XAW?oi7[eko`MhBcAlQ_J0
+If0Ek43bXU9ZaROBb@K?oa1
 R3
 !s105 Riscv_CPU_sv_unit
 S1
 R0
-w1760739494
+w1760742322
 8C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Riscv_CPU.sv
 FC:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Riscv_CPU.sv
 L0 1
@@ -258,7 +258,7 @@ R4
 r1
 !s85 0
 31
-R12
+R11
 !s107 C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Riscv_CPU.sv|
 !s90 -reportprogress|300|-sv|-work|work|+incdir+C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM|C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Riscv_CPU.sv|
 !i113 1
@@ -268,7 +268,7 @@ R8
 n@riscv_@c@p@u
 vTB_Riscv_CPU
 R1
-R2
+!s110 1760996735
 !i10b 1
 !s100 eg40h:6[1=lIVY:DGb;7o1
 I@XZR4cHFE@]z[4<en@7<32
@@ -276,7 +276,7 @@ R3
 !s105 TB_Riscv_CPU_sv_unit
 S1
 R0
-w1760739274
+w1760995899
 8C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/TB_Riscv_CPU.sv
 FC:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/TB_Riscv_CPU.sv
 L0 1
@@ -284,7 +284,7 @@ R4
 r1
 !s85 0
 31
-R5
+!s108 1760996735.000000
 !s107 C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/TB_Riscv_CPU.sv|
 !s90 -reportprogress|300|-sv|-work|work|+incdir+C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM|C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/TB_Riscv_CPU.sv|
 !i113 1
