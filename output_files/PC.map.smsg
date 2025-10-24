@@ -1,0 +1,1 @@
+Info (10281): Verilog HDL Declaration information at Riscv_CPU.sv(29): object "branch" differs only in case from object "BRANCH" in the same scope File: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Riscv_CPU.sv Line: 29

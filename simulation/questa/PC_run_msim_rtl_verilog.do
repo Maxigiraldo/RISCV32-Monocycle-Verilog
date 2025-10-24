@@ -9,11 +9,13 @@ vlog -sv -work work +incdir+C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC
 vlog -sv -work work +incdir+C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM {C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Program_Counter.sv}
 vlog -sv -work work +incdir+C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM {C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Register_Unit.sv}
 vlog -sv -work work +incdir+C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM {C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Imm_generator.sv}
+vlog -sv -work work +incdir+C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM {C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Branch_Unit.sv}
 vlog -sv -work work +incdir+C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM {C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Riscv_CPU.sv}
-vlog -sv -work work +incdir+C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM {C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/hex7seg.sv}
 vlog -sv -work work +incdir+C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM {C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Control_Unit.sv}
+vlog -sv -work work +incdir+C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM {C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Data_Memory.sv}
 vlog -sv -work work +incdir+C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM {C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/mux2to1.sv}
 vlog -sv -work work +incdir+C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM {C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/ALU_Control.sv}
+vlog -sv -work work +incdir+C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM {C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/mux4to1.sv}
 vlog -sv -work work +incdir+C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM {C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Instruction_Memory.sv}
 
 vlog -sv -work work +incdir+C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM {C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/TB_Riscv_CPU.sv}

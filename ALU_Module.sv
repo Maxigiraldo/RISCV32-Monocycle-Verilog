@@ -17,6 +17,7 @@ module ALU_Module (
             4'b0111: result = $signed(operand_a) >>> operand_b[4:0]; // SRA
             4'b1000: result = ($signed(operand_a) < $signed(operand_b)) ? 1 : 0; // SLT
             4'b1001: result = (operand_a < operand_b) ? 1 : 0; // SLTU
+				4'b1010: result = operand_b; //Pass b (LUI)
             default: result = 32'b0;
 		endcase
 		end

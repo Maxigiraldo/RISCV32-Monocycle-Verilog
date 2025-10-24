@@ -1,5 +1,5 @@
 Analysis & Synthesis report for PC
-Mon Oct 20 16:32:03 2025
+Fri Oct 24 17:53:47 2025
 Quartus Prime Version 24.1std.0 Build 1077 03/04/2025 SC Lite Edition
 
 
@@ -13,15 +13,21 @@ Quartus Prime Version 24.1std.0 Build 1077 03/04/2025 SC Lite Edition
   5. Analysis & Synthesis Source Files Read
   6. Analysis & Synthesis Resource Usage Summary
   7. Analysis & Synthesis Resource Utilization by Entity
-  8. Registers Removed During Synthesis
-  9. General Register Statistics
- 10. Multiplexer Restructuring Statistics (Restructuring Performed)
- 11. Parameter Settings for User Entity Instance: mux2to1:ALU_SRC_MUX
- 12. Port Connectivity Checks: "ALU_Module:ALU_UNIT"
- 13. Port Connectivity Checks: "Control_Unit:CONTROL"
- 14. Post-Synthesis Netlist Statistics for Top Partition
- 15. Elapsed Time Per Partition
- 16. Analysis & Synthesis Messages
+  8. General Register Statistics
+  9. Parameter Settings for User Entity Instance: mux4to1:PC_MUX
+ 10. Parameter Settings for User Entity Instance: mux2to1:ALU_SRC_MUX
+ 11. Parameter Settings for User Entity Instance: mux4to1:WB_MUX
+ 12. Port Connectivity Checks: "mux4to1:WB_MUX"
+ 13. Port Connectivity Checks: "Data_Memory:DMEM"
+ 14. Port Connectivity Checks: "Branch_Unit:BRANCH"
+ 15. Port Connectivity Checks: "ALU_Module:ALU_UNIT"
+ 16. Port Connectivity Checks: "Control_Unit:CONTROL"
+ 17. Port Connectivity Checks: "Register_Unit:REG_FILE"
+ 18. Port Connectivity Checks: "mux4to1:PC_MUX"
+ 19. Post-Synthesis Netlist Statistics for Top Partition
+ 20. Elapsed Time Per Partition
+ 21. Analysis & Synthesis Messages
+ 22. Analysis & Synthesis Suppressed Messages
 
 
 
@@ -48,14 +54,14 @@ on the Quartus Prime software download page.
 +-----------------------------------------------------------------------------------+
 ; Analysis & Synthesis Summary                                                      ;
 +---------------------------------+-------------------------------------------------+
-; Analysis & Synthesis Status     ; Successful - Mon Oct 20 16:32:02 2025           ;
+; Analysis & Synthesis Status     ; Successful - Fri Oct 24 17:53:47 2025           ;
 ; Quartus Prime Version           ; 24.1std.0 Build 1077 03/04/2025 SC Lite Edition ;
 ; Revision Name                   ; PC                                              ;
 ; Top-level Entity Name           ; Riscv_CPU                                       ;
 ; Family                          ; Cyclone V                                       ;
 ; Logic utilization (in ALMs)     ; N/A                                             ;
-; Total registers                 ; 1002                                            ;
-; Total pins                      ; 69                                              ;
+; Total registers                 ; 0                                               ;
+; Total pins                      ; 2                                               ;
 ; Total virtual pins              ; 0                                               ;
 ; Total block memory bits         ; 0                                               ;
 ; Total DSP Blocks                ; 0                                               ;
@@ -164,15 +170,10 @@ on the Quartus Prime software download page.
 ; Maximum allowed            ; 14          ;
 ;                            ;             ;
 ; Average used               ; 1.00        ;
-; Maximum used               ; 14          ;
+; Maximum used               ; 1           ;
 ;                            ;             ;
 ; Usage by Processor         ; % Time Used ;
 ;     Processor 1            ; 100.0%      ;
-;     Processor 2            ;   0.0%      ;
-;     Processor 3            ;   0.0%      ;
-;     Processor 4            ;   0.0%      ;
-;     Processor 5            ;   0.0%      ;
-;     Processors 6-14        ;   0.0%      ;
 +----------------------------+-------------+
 
 
@@ -186,104 +187,52 @@ on the Quartus Prime software download page.
 ; Register_Unit.sv                 ; yes             ; User SystemVerilog HDL File                 ; C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Register_Unit.sv      ;         ;
 ; Instruction_Memory.sv            ; yes             ; User SystemVerilog HDL File                 ; C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Instruction_Memory.sv ;         ;
 ; Imm_generator.sv                 ; yes             ; User SystemVerilog HDL File                 ; C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Imm_generator.sv      ;         ;
+; Branch_Unit.sv                   ; yes             ; User SystemVerilog HDL File                 ; C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Branch_Unit.sv        ;         ;
 ; Riscv_CPU.sv                     ; yes             ; User SystemVerilog HDL File                 ; C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Riscv_CPU.sv          ;         ;
-; hex7seg.sv                       ; yes             ; User SystemVerilog HDL File                 ; C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/hex7seg.sv            ;         ;
 ; Control_Unit.sv                  ; yes             ; User SystemVerilog HDL File                 ; C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Control_Unit.sv       ;         ;
+; Data_Memory.sv                   ; yes             ; User SystemVerilog HDL File                 ; C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Data_Memory.sv        ;         ;
 ; mux2to1.sv                       ; yes             ; User SystemVerilog HDL File                 ; C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/mux2to1.sv            ;         ;
 ; ALU_Control.sv                   ; yes             ; User SystemVerilog HDL File                 ; C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/ALU_Control.sv        ;         ;
+; mux4to1.sv                       ; yes             ; User SystemVerilog HDL File                 ; C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/mux4to1.sv            ;         ;
 ; instructions.hex                 ; yes             ; Auto-Found Hexadecimal (Intel-Format) File  ; C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/instructions.hex      ;         ;
 +----------------------------------+-----------------+---------------------------------------------+-------------------------------------------------------------------------------------+---------+
 
 
-+-------------------------------------------------------------------------------------+
-; Analysis & Synthesis Resource Usage Summary                                         ;
-+---------------------------------------------+---------------------------------------+
-; Resource                                    ; Usage                                 ;
-+---------------------------------------------+---------------------------------------+
-; Estimate of Logic utilization (ALMs needed) ; 1011                                  ;
-;                                             ;                                       ;
-; Combinational ALUT usage for logic          ; 1176                                  ;
-;     -- 7 input functions                    ; 9                                     ;
-;     -- 6 input functions                    ; 700                                   ;
-;     -- 5 input functions                    ; 186                                   ;
-;     -- 4 input functions                    ; 108                                   ;
-;     -- <=3 input functions                  ; 173                                   ;
-;                                             ;                                       ;
-; Dedicated logic registers                   ; 1002                                  ;
-;                                             ;                                       ;
-; I/O pins                                    ; 69                                    ;
-;                                             ;                                       ;
-; Total DSP Blocks                            ; 0                                     ;
-;                                             ;                                       ;
-; Maximum fan-out node                        ; ALU_Control:ALU_CTRL|alu_control[3]~0 ;
-; Maximum fan-out                             ; 1025                                  ;
-; Total fan-out                               ; 11143                                 ;
-; Average fan-out                             ; 4.81                                  ;
-+---------------------------------------------+---------------------------------------+
++-----------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary         ;
++---------------------------------------------+-------+
+; Resource                                    ; Usage ;
++---------------------------------------------+-------+
+; Estimate of Logic utilization (ALMs needed) ; 0     ;
+;                                             ;       ;
+; Combinational ALUT usage for logic          ; 0     ;
+;     -- 7 input functions                    ; 0     ;
+;     -- 6 input functions                    ; 0     ;
+;     -- 5 input functions                    ; 0     ;
+;     -- 4 input functions                    ; 0     ;
+;     -- <=3 input functions                  ; 0     ;
+;                                             ;       ;
+; Dedicated logic registers                   ; 0     ;
+;                                             ;       ;
+; I/O pins                                    ; 2     ;
+;                                             ;       ;
+; Total DSP Blocks                            ; 0     ;
+;                                             ;       ;
+; Maximum fan-out node                        ; clk   ;
+; Maximum fan-out                             ; 1     ;
+; Total fan-out                               ; 2     ;
+; Average fan-out                             ; 0.50  ;
++---------------------------------------------+-------+
 
 
-+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                            ;
-+------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+------------------------------------+--------------------+--------------+
-; Compilation Hierarchy Node   ; Combinational ALUTs ; Dedicated Logic Registers ; Block Memory Bits ; DSP Blocks ; Pins ; Virtual Pins ; Full Hierarchy Name                ; Entity Name        ; Library Name ;
-+------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+------------------------------------+--------------------+--------------+
-; |Riscv_CPU                   ; 1176 (0)            ; 1002 (0)                  ; 0                 ; 0          ; 69   ; 0            ; |Riscv_CPU                         ; Riscv_CPU          ; work         ;
-;    |ALU_Control:ALU_CTRL|    ; 6 (6)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |Riscv_CPU|ALU_Control:ALU_CTRL    ; ALU_Control        ; work         ;
-;    |ALU_Module:ALU_UNIT|     ; 441 (441)           ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |Riscv_CPU|ALU_Module:ALU_UNIT     ; ALU_Module         ; work         ;
-;    |Control_Unit:CONTROL|    ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |Riscv_CPU|Control_Unit:CONTROL    ; Control_Unit       ; work         ;
-;    |Instruction_Memory:IMEM| ; 38 (38)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |Riscv_CPU|Instruction_Memory:IMEM ; Instruction_Memory ; work         ;
-;    |Program_Counter:PC|      ; 10 (10)             ; 10 (10)                   ; 0                 ; 0          ; 0    ; 0            ; |Riscv_CPU|Program_Counter:PC      ; Program_Counter    ; work         ;
-;    |Register_Unit:REG_FILE|  ; 289 (289)           ; 992 (992)                 ; 0                 ; 0          ; 0    ; 0            ; |Riscv_CPU|Register_Unit:REG_FILE  ; Register_Unit      ; work         ;
-;    |hex7seg:result0|         ; 7 (7)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |Riscv_CPU|hex7seg:result0         ; hex7seg            ; work         ;
-;    |hex7seg:result1|         ; 7 (7)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |Riscv_CPU|hex7seg:result1         ; hex7seg            ; work         ;
-;    |hex7seg:result2|         ; 7 (7)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |Riscv_CPU|hex7seg:result2         ; hex7seg            ; work         ;
-;    |hex7seg:result3|         ; 7 (7)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |Riscv_CPU|hex7seg:result3         ; hex7seg            ; work         ;
-;    |hex7seg:result4|         ; 7 (7)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |Riscv_CPU|hex7seg:result4         ; hex7seg            ; work         ;
-;    |mux2to1:ALU_SRC_MUX|     ; 356 (356)           ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |Riscv_CPU|mux2to1:ALU_SRC_MUX     ; mux2to1            ; work         ;
-+------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+------------------------------------+--------------------+--------------+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                    ;
++----------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+---------------------+-------------+--------------+
+; Compilation Hierarchy Node ; Combinational ALUTs ; Dedicated Logic Registers ; Block Memory Bits ; DSP Blocks ; Pins ; Virtual Pins ; Full Hierarchy Name ; Entity Name ; Library Name ;
++----------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+---------------------+-------------+--------------+
+; |Riscv_CPU                 ; 0 (0)               ; 0 (0)                     ; 0                 ; 0          ; 2    ; 0            ; |Riscv_CPU          ; Riscv_CPU   ; work         ;
++----------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+---------------------+-------------+--------------+
 Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
-
-
-+---------------------------------------------------------------------------------------+
-; Registers Removed During Synthesis                                                    ;
-+-----------------------------------------+---------------------------------------------+
-; Register name                           ; Reason for Removal                          ;
-+-----------------------------------------+---------------------------------------------+
-; Register_Unit:REG_FILE|registers[0][0]  ; Stuck at GND due to stuck port clock_enable ;
-; Register_Unit:REG_FILE|registers[0][1]  ; Stuck at GND due to stuck port clock_enable ;
-; Register_Unit:REG_FILE|registers[0][2]  ; Stuck at GND due to stuck port clock_enable ;
-; Register_Unit:REG_FILE|registers[0][3]  ; Stuck at GND due to stuck port clock_enable ;
-; Register_Unit:REG_FILE|registers[0][4]  ; Stuck at GND due to stuck port clock_enable ;
-; Register_Unit:REG_FILE|registers[0][5]  ; Stuck at GND due to stuck port clock_enable ;
-; Register_Unit:REG_FILE|registers[0][6]  ; Stuck at GND due to stuck port clock_enable ;
-; Register_Unit:REG_FILE|registers[0][7]  ; Stuck at GND due to stuck port clock_enable ;
-; Register_Unit:REG_FILE|registers[0][8]  ; Stuck at GND due to stuck port clock_enable ;
-; Register_Unit:REG_FILE|registers[0][9]  ; Stuck at GND due to stuck port clock_enable ;
-; Register_Unit:REG_FILE|registers[0][10] ; Stuck at GND due to stuck port clock_enable ;
-; Register_Unit:REG_FILE|registers[0][11] ; Stuck at GND due to stuck port clock_enable ;
-; Register_Unit:REG_FILE|registers[0][12] ; Stuck at GND due to stuck port clock_enable ;
-; Register_Unit:REG_FILE|registers[0][13] ; Stuck at GND due to stuck port clock_enable ;
-; Register_Unit:REG_FILE|registers[0][14] ; Stuck at GND due to stuck port clock_enable ;
-; Register_Unit:REG_FILE|registers[0][15] ; Stuck at GND due to stuck port clock_enable ;
-; Register_Unit:REG_FILE|registers[0][16] ; Stuck at GND due to stuck port clock_enable ;
-; Register_Unit:REG_FILE|registers[0][17] ; Stuck at GND due to stuck port clock_enable ;
-; Register_Unit:REG_FILE|registers[0][18] ; Stuck at GND due to stuck port clock_enable ;
-; Register_Unit:REG_FILE|registers[0][19] ; Stuck at GND due to stuck port clock_enable ;
-; Register_Unit:REG_FILE|registers[0][20] ; Stuck at GND due to stuck port clock_enable ;
-; Register_Unit:REG_FILE|registers[0][21] ; Stuck at GND due to stuck port clock_enable ;
-; Register_Unit:REG_FILE|registers[0][22] ; Stuck at GND due to stuck port clock_enable ;
-; Register_Unit:REG_FILE|registers[0][23] ; Stuck at GND due to stuck port clock_enable ;
-; Register_Unit:REG_FILE|registers[0][24] ; Stuck at GND due to stuck port clock_enable ;
-; Register_Unit:REG_FILE|registers[0][25] ; Stuck at GND due to stuck port clock_enable ;
-; Register_Unit:REG_FILE|registers[0][26] ; Stuck at GND due to stuck port clock_enable ;
-; Register_Unit:REG_FILE|registers[0][27] ; Stuck at GND due to stuck port clock_enable ;
-; Register_Unit:REG_FILE|registers[0][28] ; Stuck at GND due to stuck port clock_enable ;
-; Register_Unit:REG_FILE|registers[0][29] ; Stuck at GND due to stuck port clock_enable ;
-; Register_Unit:REG_FILE|registers[0][30] ; Stuck at GND due to stuck port clock_enable ;
-; Register_Unit:REG_FILE|registers[0][31] ; Stuck at GND due to stuck port clock_enable ;
-; Program_Counter:PC|pc_out[12..31]       ; Lost fanout                                 ;
-; Total Number of Removed Registers = 52  ;                                             ;
-+-----------------------------------------+---------------------------------------------+
 
 
 +------------------------------------------------------+
@@ -291,39 +240,24 @@ Note: For table entries with two numbers listed, the numbers in parentheses indi
 +----------------------------------------------+-------+
 ; Statistic                                    ; Value ;
 +----------------------------------------------+-------+
-; Total registers                              ; 1002  ;
-; Number of registers using Synchronous Clear  ; 961   ;
+; Total registers                              ; 0     ;
+; Number of registers using Synchronous Clear  ; 0     ;
 ; Number of registers using Synchronous Load   ; 0     ;
-; Number of registers using Asynchronous Clear ; 1002  ;
+; Number of registers using Asynchronous Clear ; 0     ;
 ; Number of registers using Asynchronous Load  ; 0     ;
-; Number of registers using Clock Enable       ; 961   ;
+; Number of registers using Clock Enable       ; 0     ;
 ; Number of registers using Preset             ; 0     ;
 +----------------------------------------------+-------+
 
 
-+----------------------------------------------------------------------------------------------------------------------------------------------------------+
-; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                           ;
-+--------------------+-----------+---------------+----------------------+------------------------+------------+--------------------------------------------+
-; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                 ;
-+--------------------+-----------+---------------+----------------------+------------------------+------------+--------------------------------------------+
-; 4:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |Riscv_CPU|ALU_Module:ALU_UNIT|ShiftLeft0  ;
-; 4:1                ; 49 bits   ; 98 LEs        ; 98 LEs               ; 0 LEs                  ; No         ; |Riscv_CPU|ALU_Module:ALU_UNIT|ShiftLeft0  ;
-; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |Riscv_CPU|ALU_Module:ALU_UNIT|ShiftRight0 ;
-; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |Riscv_CPU|ALU_Module:ALU_UNIT|ShiftRight1 ;
-; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |Riscv_CPU|ALU_Module:ALU_UNIT|ShiftLeft0  ;
-; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |Riscv_CPU|ALU_Module:ALU_UNIT|ShiftLeft0  ;
-; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |Riscv_CPU|ALU_Module:ALU_UNIT|ShiftLeft0  ;
-; 17:1               ; 32 bits   ; 352 LEs       ; 352 LEs              ; 0 LEs                  ; No         ; |Riscv_CPU|Register_Unit:REG_FILE|rd1[2]   ;
-; 34:1               ; 27 bits   ; 594 LEs       ; 594 LEs              ; 0 LEs                  ; No         ; |Riscv_CPU|mux2to1:ALU_SRC_MUX|out[13]     ;
-; 35:1               ; 5 bits    ; 115 LEs       ; 115 LEs              ; 0 LEs                  ; No         ; |Riscv_CPU|mux2to1:ALU_SRC_MUX|out[3]      ;
-; 22:1               ; 8 bits    ; 112 LEs       ; 72 LEs               ; 40 LEs                 ; No         ; |Riscv_CPU|ALU_Module:ALU_UNIT|Mux14       ;
-; 21:1               ; 5 bits    ; 70 LEs        ; 40 LEs               ; 30 LEs                 ; No         ; |Riscv_CPU|ALU_Module:ALU_UNIT|Mux23       ;
-; 21:1               ; 3 bits    ; 42 LEs        ; 24 LEs               ; 18 LEs                 ; No         ; |Riscv_CPU|ALU_Module:ALU_UNIT|Mux17       ;
-; 23:1               ; 2 bits    ; 30 LEs        ; 18 LEs               ; 12 LEs                 ; No         ; |Riscv_CPU|ALU_Module:ALU_UNIT|Mux22       ;
-; 25:1               ; 3 bits    ; 48 LEs        ; 33 LEs               ; 15 LEs                 ; No         ; |Riscv_CPU|ALU_Module:ALU_UNIT|Mux1        ;
-; 24:1               ; 2 bits    ; 32 LEs        ; 20 LEs               ; 12 LEs                 ; No         ; |Riscv_CPU|ALU_Module:ALU_UNIT|Mux5        ;
-; 24:1               ; 3 bits    ; 48 LEs        ; 30 LEs               ; 18 LEs                 ; No         ; |Riscv_CPU|ALU_Module:ALU_UNIT|Mux28       ;
-+--------------------+-----------+---------------+----------------------+------------------------+------------+--------------------------------------------+
++-------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: mux4to1:PC_MUX ;
++----------------+-------+------------------------------------+
+; Parameter Name ; Value ; Type                               ;
++----------------+-------+------------------------------------+
+; WIDTH          ; 32    ; Signed Integer                     ;
++----------------+-------+------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
 
 
 +------------------------------------------------------------------+
@@ -336,6 +270,44 @@ Note: For table entries with two numbers listed, the numbers in parentheses indi
 Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
 
 
++-------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: mux4to1:WB_MUX ;
++----------------+-------+------------------------------------+
+; Parameter Name ; Value ; Type                               ;
++----------------+-------+------------------------------------+
+; WIDTH          ; 32    ; Signed Integer                     ;
++----------------+-------+------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------+
+; Port Connectivity Checks: "mux4to1:WB_MUX" ;
++------+-------+----------+------------------+
+; Port ; Type  ; Severity ; Details          ;
++------+-------+----------+------------------+
+; in3  ; Input ; Info     ; Stuck at GND     ;
++------+-------+----------+------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "Data_Memory:DMEM"                                                                                                                                         ;
++------------+-------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port       ; Type  ; Severity ; Details                                                                                                                                              ;
++------------+-------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------+
+; write_data ; Input ; Warning  ; Input port expression (1 bits) is smaller than the input port (32 bits) it drives.  Extra input bit(s) "write_data[31..1]" will be connected to GND. ;
++------------+-------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "Branch_Unit:BRANCH"                                                                                                                                   ;
++----------+-------+----------+----------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port     ; Type  ; Severity ; Details                                                                                                                                            ;
++----------+-------+----------+----------------------------------------------------------------------------------------------------------------------------------------------------+
+; rs1_data ; Input ; Warning  ; Input port expression (1 bits) is smaller than the input port (32 bits) it drives.  Extra input bit(s) "rs1_data[31..1]" will be connected to GND. ;
+; rs2_data ; Input ; Warning  ; Input port expression (1 bits) is smaller than the input port (32 bits) it drives.  Extra input bit(s) "rs2_data[31..1]" will be connected to GND. ;
++----------+-------+----------+----------------------------------------------------------------------------------------------------------------------------------------------------+
+
+
 +----------------------------------------------------------------------------------------------------------------+
 ; Port Connectivity Checks: "ALU_Module:ALU_UNIT"                                                                ;
 +------+--------+----------+-------------------------------------------------------------------------------------+
@@ -345,46 +317,43 @@ Note: In order to hide this table in the UI and the text report file, please set
 +------+--------+----------+-------------------------------------------------------------------------------------+
 
 
-+---------------------------------------------------------+
-; Port Connectivity Checks: "Control_Unit:CONTROL"        ;
-+------------+--------+----------+------------------------+
-; Port       ; Type   ; Severity ; Details                ;
-+------------+--------+----------+------------------------+
-; branch     ; Output ; Info     ; Explicitly unconnected ;
-; mem_read   ; Output ; Info     ; Explicitly unconnected ;
-; mem_to_reg ; Output ; Info     ; Explicitly unconnected ;
-; mem_write  ; Output ; Info     ; Explicitly unconnected ;
-+------------+--------+----------+------------------------+
++----------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "Control_Unit:CONTROL"                                                               ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; Port ; Type   ; Severity ; Details                                                                             ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; lui  ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "Register_Unit:REG_FILE"                                                             ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; Port ; Type   ; Severity ; Details                                                                             ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; rd1  ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++--------------------------------------------+
+; Port Connectivity Checks: "mux4to1:PC_MUX" ;
++--------+-------+----------+----------------+
+; Port   ; Type  ; Severity ; Details        ;
++--------+-------+----------+----------------+
+; in3[0] ; Input ; Info     ; Stuck at GND   ;
++--------+-------+----------+----------------+
 
 
 +-----------------------------------------------------+
 ; Post-Synthesis Netlist Statistics for Top Partition ;
-+-----------------------+-----------------------------+
-; Type                  ; Count                       ;
-+-----------------------+-----------------------------+
-; arriav_ff             ; 1002                        ;
-;     CLR               ; 41                          ;
-;     ENA CLR SCLR      ; 961                         ;
-; arriav_lcell_comb     ; 1181                        ;
-;     arith             ; 42                          ;
-;         1 data inputs ; 8                           ;
-;         2 data inputs ; 1                           ;
-;         4 data inputs ; 1                           ;
-;         5 data inputs ; 32                          ;
-;     extend            ; 9                           ;
-;         7 data inputs ; 9                           ;
-;     normal            ; 1130                        ;
-;         1 data inputs ; 6                           ;
-;         2 data inputs ; 86                          ;
-;         3 data inputs ; 77                          ;
-;         4 data inputs ; 107                         ;
-;         5 data inputs ; 154                         ;
-;         6 data inputs ; 700                         ;
-; boundary_port         ; 69                          ;
-;                       ;                             ;
-; Max LUT depth         ; 13.10                       ;
-; Average LUT depth     ; 10.78                       ;
-+-----------------------+-----------------------------+
++-------------------+---------------------------------+
+; Type              ; Count                           ;
++-------------------+---------------------------------+
+; boundary_port     ; 2                               ;
+;                   ;                                 ;
+; Max LUT depth     ; 0.00                            ;
+; Average LUT depth ; 0.00                            ;
++-------------------+---------------------------------+
 
 
 +-------------------------------+
@@ -392,7 +361,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 +----------------+--------------+
 ; Partition Name ; Elapsed Time ;
 +----------------+--------------+
-; Top            ; 00:00:08     ;
+; Top            ; 00:00:00     ;
 +----------------+--------------+
 
 
@@ -402,7 +371,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 Info: *******************************************************************
 Info: Running Quartus Prime Analysis & Synthesis
     Info: Version 24.1std.0 Build 1077 03/04/2025 SC Lite Edition
-    Info: Processing started: Mon Oct 20 16:31:43 2025
+    Info: Processing started: Fri Oct 24 17:53:41 2025
 Info: Command: quartus_map --read_settings_files=on --write_settings_files=off PC -c PC
 Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
 Info (20030): Parallel compilation is enabled and will use 14 of the 14 processors detected
@@ -430,39 +399,70 @@ Info (12021): Found 1 design units, including 1 entities, in source file mux2to1
     Info (12023): Found entity 1: mux2to1 File: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/mux2to1.sv Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file alu_control.sv
     Info (12023): Found entity 1: ALU_Control File: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/ALU_Control.sv Line: 1
+Warning (10275): Verilog HDL Module Instantiation warning at TB_Riscv_CPU.sv(15): ignored dangling comma in List of Port Connections File: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/TB_Riscv_CPU.sv Line: 15
 Info (12021): Found 1 design units, including 1 entities, in source file tb_riscv_cpu.sv
     Info (12023): Found entity 1: TB_Riscv_CPU File: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/TB_Riscv_CPU.sv Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file mux4to1.sv
+    Info (12023): Found entity 1: mux4to1 File: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/mux4to1.sv Line: 1
+Warning (10236): Verilog HDL Implicit Net warning at Riscv_CPU.sv(161): created implicit net for "rs1_data" File: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Riscv_CPU.sv Line: 161
+Warning (10236): Verilog HDL Implicit Net warning at Riscv_CPU.sv(162): created implicit net for "rs2_data" File: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Riscv_CPU.sv Line: 162
 Info (12127): Elaborating entity "Riscv_CPU" for the top level hierarchy
-Info (12128): Elaborating entity "Program_Counter" for hierarchy "Program_Counter:PC" File: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Riscv_CPU.sv Line: 55
-Warning (10240): Verilog HDL Always Construct warning at Program_Counter.sv(6): inferring latch(es) for variable "pc_out", which holds its previous value in one or more paths through the always construct File: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Program_Counter.sv Line: 6
-Info (10041): Inferred latch for "pc_out[0]" at Program_Counter.sv(6) File: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Program_Counter.sv Line: 6
-Info (10041): Inferred latch for "pc_out[1]" at Program_Counter.sv(6) File: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Program_Counter.sv Line: 6
-Info (12128): Elaborating entity "Instruction_Memory" for hierarchy "Instruction_Memory:IMEM" File: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Riscv_CPU.sv Line: 60
+Info (12128): Elaborating entity "mux4to1" for hierarchy "mux4to1:PC_MUX" File: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Riscv_CPU.sv Line: 82
+Info (12128): Elaborating entity "Program_Counter" for hierarchy "Program_Counter:PC" File: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Riscv_CPU.sv Line: 89
+Info (12128): Elaborating entity "Instruction_Memory" for hierarchy "Instruction_Memory:IMEM" File: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Riscv_CPU.sv Line: 94
 Warning (10850): Verilog HDL warning at Instruction_Memory.sv(9): number of words (27) in memory file does not match the number of elements in the address range [0:1023] File: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Instruction_Memory.sv Line: 9
 Warning (10030): Net "mem.data_a" at Instruction_Memory.sv(5) has no driver or initial value, using a default initial value '0' File: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Instruction_Memory.sv Line: 5
 Warning (10030): Net "mem.waddr_a" at Instruction_Memory.sv(5) has no driver or initial value, using a default initial value '0' File: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Instruction_Memory.sv Line: 5
 Warning (10030): Net "mem.we_a" at Instruction_Memory.sv(5) has no driver or initial value, using a default initial value '0' File: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Instruction_Memory.sv Line: 5
-Info (12128): Elaborating entity "Register_Unit" for hierarchy "Register_Unit:REG_FILE" File: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Riscv_CPU.sv Line: 74
+Info (12128): Elaborating entity "Register_Unit" for hierarchy "Register_Unit:REG_FILE" File: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Riscv_CPU.sv Line: 108
 Warning (10240): Verilog HDL Always Construct warning at Register_Unit.sv(22): inferring latch(es) for variable "i", which holds its previous value in one or more paths through the always construct File: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Register_Unit.sv Line: 22
-Info (12128): Elaborating entity "Imm_generator" for hierarchy "Imm_generator:IMM_GEN" File: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Riscv_CPU.sv Line: 79
-Info (12128): Elaborating entity "Control_Unit" for hierarchy "Control_Unit:CONTROL" File: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Riscv_CPU.sv Line: 92
-Info (12128): Elaborating entity "mux2to1" for hierarchy "mux2to1:ALU_SRC_MUX" File: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Riscv_CPU.sv Line: 102
-Info (12128): Elaborating entity "ALU_Control" for hierarchy "ALU_Control:ALU_CTRL" File: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Riscv_CPU.sv Line: 109
-Info (12128): Elaborating entity "ALU_Module" for hierarchy "ALU_Module:ALU_UNIT" File: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Riscv_CPU.sv Line: 117
-Info (12128): Elaborating entity "hex7seg" for hierarchy "hex7seg:result4" File: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Riscv_CPU.sv Line: 140
-Warning (127007): Memory Initialization File or Hexadecimal (Intel-Format) File "C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/db/PC.ram0_Instruction_Memory_6c21a04c.hdl.mif" contains "don't care" values -- overwriting them with 0s
-Info (286030): Timing-Driven Synthesis is running
-Info (17049): 20 registers lost all their fanouts during netlist optimizations.
+Info (12128): Elaborating entity "Imm_generator" for hierarchy "Imm_generator:IMM_GEN" File: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Riscv_CPU.sv Line: 113
+Info (12128): Elaborating entity "Control_Unit" for hierarchy "Control_Unit:CONTROL" File: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Riscv_CPU.sv Line: 130
+Info (12128): Elaborating entity "mux2to1" for hierarchy "mux2to1:ALU_SRC_MUX" File: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Riscv_CPU.sv Line: 143
+Info (12128): Elaborating entity "ALU_Control" for hierarchy "ALU_Control:ALU_CTRL" File: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Riscv_CPU.sv Line: 150
+Info (12128): Elaborating entity "ALU_Module" for hierarchy "ALU_Module:ALU_UNIT" File: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Riscv_CPU.sv Line: 158
+Info (12128): Elaborating entity "Branch_Unit" for hierarchy "Branch_Unit:BRANCH" File: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Riscv_CPU.sv Line: 166
+Info (12128): Elaborating entity "Data_Memory" for hierarchy "Data_Memory:DMEM" File: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Riscv_CPU.sv Line: 178
+Warning (12011): Net is missing source, defaulting to GND
+    Warning (12110): Net "rs2_data" is missing source, defaulting to GND File: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Riscv_CPU.sv Line: 162
+Warning (12011): Net is missing source, defaulting to GND
+    Warning (12110): Net "rs2_data" is missing source, defaulting to GND File: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Riscv_CPU.sv Line: 162
+Warning (12011): Net is missing source, defaulting to GND
+    Warning (12110): Net "rs2_data" is missing source, defaulting to GND File: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Riscv_CPU.sv Line: 162
+Warning (12011): Net is missing source, defaulting to GND
+    Warning (12110): Net "rs2_data" is missing source, defaulting to GND File: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Riscv_CPU.sv Line: 162
+Warning (12011): Net is missing source, defaulting to GND
+    Warning (12110): Net "rs2_data" is missing source, defaulting to GND File: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Riscv_CPU.sv Line: 162
+Warning (12011): Net is missing source, defaulting to GND
+    Warning (12110): Net "rs2_data" is missing source, defaulting to GND File: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Riscv_CPU.sv Line: 162
+Warning (12011): Net is missing source, defaulting to GND
+    Warning (12110): Net "rs2_data" is missing source, defaulting to GND File: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Riscv_CPU.sv Line: 162
+Warning (12011): Net is missing source, defaulting to GND
+    Warning (12110): Net "rs2_data" is missing source, defaulting to GND File: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Riscv_CPU.sv Line: 162
+Warning (12011): Net is missing source, defaulting to GND
+    Warning (12110): Net "rs2_data" is missing source, defaulting to GND File: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Riscv_CPU.sv Line: 162
+Warning (12011): Net is missing source, defaulting to GND
+    Warning (12110): Net "rs2_data" is missing source, defaulting to GND File: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Riscv_CPU.sv Line: 162
+Warning (12241): 2 hierarchies have connectivity warnings - see the Connectivity Checks report folder
+Info (144001): Generated suppressed messages file C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/output_files/PC.map.smsg
 Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
     Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
-Info (21057): Implemented 2207 device resources after synthesis - the final resource count might be different
+Warning (21074): Design contains 2 input pin(s) that do not drive logic
+    Warning (15610): No output dependent on input pin "clk" File: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Riscv_CPU.sv Line: 2
+    Warning (15610): No output dependent on input pin "rst" File: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Riscv_CPU.sv Line: 10
+Info (21057): Implemented 2 device resources after synthesis - the final resource count might be different
     Info (21058): Implemented 2 input pins
-    Info (21059): Implemented 67 output pins
-    Info (21061): Implemented 2138 logic cells
-Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 8 warnings
-    Info: Peak virtual memory: 4903 megabytes
-    Info: Processing ended: Mon Oct 20 16:32:03 2025
-    Info: Elapsed time: 00:00:20
-    Info: Total CPU time (on all processors): 00:00:33
+    Info (21059): Implemented 0 output pins
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 33 warnings
+    Info: Peak virtual memory: 4822 megabytes
+    Info: Processing ended: Fri Oct 24 17:53:47 2025
+    Info: Elapsed time: 00:00:06
+    Info: Total CPU time (on all processors): 00:00:15
+
+
++------------------------------------------+
+; Analysis & Synthesis Suppressed Messages ;
++------------------------------------------+
+The suppressed messages can be found in C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/output_files/PC.map.smsg.
 
 

@@ -8,31 +8,28 @@ module Control_Unit (
    output reg [1:0] alu_op,
    output reg mem_write,
    output reg alu_src,
-   output reg reg_write
+   output reg reg_write,
+	output reg jump,
+   output reg jalr,
+   output reg auipc,
+   output reg lui
 );
-
-	// Definir los opcodes
-    localparam OPCODE_R = 7'b0110011; // ADD, SUB, XOR, OR, AND, etc.
-    localparam OPCODE_I = 7'b0010011; // ADDI, XORI, ORI, ANDI, etc.
 
    always @(*) begin
        // Valores por defecto
-       {branch, mem_read, mem_to_reg, mem_write, alu_src, reg_write} = 6'b0;
-        alu_op    = 2'b00;  // Default
-        alu_src   = 1'b0;   // Default
-        reg_write = 1'b0;   // Default
+       {branch, mem_read, mem_to_reg, mem_write, alu_src, reg_write, jump, jalr, auipc, lui} = 10'b0;
+        alu_op = 2'b00;
        
        case (opcode)
-           OPCODE_R: begin // Instrucción TIPO-R
-                alu_op    = 2'b10; // '10' para TIPO-R
-                alu_src   = 1'b0;  // Operando B viene de un registro
-                reg_write = 1'b1;
+           7'b0110011: begin // R-type (ADD, SUB, AND, OR, XOR, SLL, SRL, SRA, SLT, SLTU)
+                reg_write = 1;
+                alu_op = 2'b10;
             end
 
-            OPCODE_I: begin // Instrucción TIPO-I
-                alu_op    = 2'b00; // '00' para TIPO-I (ADDI)
-                alu_src   = 1'b1;  // Operando B es el inmediato
-                reg_write = 1'b1;
+            7'b0010011: begin // I-type ALU (ADDI, ANDI, ORI, XORI, SLLI, SRLI, SRAI, SLTI, SLTIU)
+                alu_src = 1;
+                reg_write = 1;
+                alu_op = 2'b10;
             end
            
            7'b0000011: begin // Load
@@ -54,11 +51,39 @@ module Control_Unit (
                alu_op = 2'b01;
            end
 			  
-			  default: begin
-               // NOP o instrucción no reconocida
-               {branch, mem_read, mem_to_reg, mem_write, alu_src, reg_write} = 6'b0;
-               alu_op = 2'b00;
-           end
+			  7'b1101111: begin // JAL
+                jump = 1;
+                reg_write = 1;
+                alu_op = 2'b00;
+            end
+            
+            7'b1100111: begin // JALR
+                jalr = 1;
+                jump = 1;
+                alu_src = 1;
+                reg_write = 1;
+                alu_op = 2'b00;  // ADD para calcular dirección
+            end
+            
+            7'b0110111: begin // LUI
+                lui = 1;
+                reg_write = 1;
+                alu_src = 1;
+                alu_op = 2'b11;  // Pass immediate
+            end
+            
+            7'b0010111: begin // AUIPC
+                auipc = 1;
+                reg_write = 1;
+                alu_src = 1;
+                alu_op = 2'b11;  // Pass para sumar con PC
+            end
+            
+            default: begin
+                // NOP o instrucción no reconocida
+                {branch, mem_read, mem_to_reg, mem_write, alu_src, reg_write, jump, jalr, auipc, lui} = 10'b0;
+                alu_op = 2'b00;
+            end
        endcase
    end
 

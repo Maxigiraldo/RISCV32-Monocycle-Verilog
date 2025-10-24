@@ -1,5 +1,5 @@
 Flow report for PC
-Mon Oct 20 16:45:03 2025
+Fri Oct 24 17:54:21 2025
 Quartus Prime Version 24.1std.0 Build 1077 03/04/2025 SC Lite Edition
 
 
@@ -41,16 +41,16 @@ on the Quartus Prime software download page.
 +-----------------------------------------------------------------------------------+
 ; Flow Summary                                                                      ;
 +---------------------------------+-------------------------------------------------+
-; Flow Status                     ; Successful - Mon Oct 20 16:45:03 2025           ;
+; Flow Status                     ; Successful - Fri Oct 24 17:54:21 2025           ;
 ; Quartus Prime Version           ; 24.1std.0 Build 1077 03/04/2025 SC Lite Edition ;
 ; Revision Name                   ; PC                                              ;
 ; Top-level Entity Name           ; Riscv_CPU                                       ;
 ; Family                          ; Cyclone V                                       ;
 ; Device                          ; 5CSEMA5F31C6                                    ;
 ; Timing Models                   ; Final                                           ;
-; Logic utilization (in ALMs)     ; 1,006 / 32,070 ( 3 % )                          ;
-; Total registers                 ; 1114                                            ;
-; Total pins                      ; 69 / 457 ( 15 % )                               ;
+; Logic utilization (in ALMs)     ; 1 / 32,070 ( < 1 % )                            ;
+; Total registers                 ; 0                                               ;
+; Total pins                      ; 2 / 457 ( < 1 % )                               ;
 ; Total virtual pins              ; 0                                               ;
 ; Total block memory bits         ; 0 / 4,065,280 ( 0 % )                           ;
 ; Total DSP Blocks                ; 0 / 87 ( 0 % )                                  ;
@@ -68,7 +68,7 @@ on the Quartus Prime software download page.
 +-------------------+---------------------+
 ; Option            ; Setting             ;
 +-------------------+---------------------+
-; Start date & time ; 10/20/2025 16:31:43 ;
+; Start date & time ; 10/24/2025 17:53:41 ;
 ; Main task         ; Compilation         ;
 ; Revision Name     ; PC                  ;
 +-------------------+---------------------+
@@ -79,7 +79,7 @@ on the Quartus Prime software download page.
 +--------------------------------------+----------------------------------------+---------------+-------------+-----------------------------------+
 ; Assignment Name                      ; Value                                  ; Default Value ; Entity Name ; Section Id                        ;
 +--------------------------------------+----------------------------------------+---------------+-------------+-----------------------------------+
-; COMPILER_SIGNATURE_ID                ; 207786765074771.176099590312152        ; --            ; --          ; --                                ;
+; COMPILER_SIGNATURE_ID                ; 171537241096531.176134642105024        ; --            ; --          ; --                                ;
 ; EDA_DESIGN_INSTANCE_NAME             ; NA                                     ; --            ; --          ; TB_Riscv_CPU                      ;
 ; EDA_GENERATE_FUNCTIONAL_NETLIST      ; Off                                    ; --            ; --          ; eda_board_design_timing           ;
 ; EDA_GENERATE_FUNCTIONAL_NETLIST      ; Off                                    ; --            ; --          ; eda_board_design_boundary_scan    ;
@@ -110,12 +110,12 @@ on the Quartus Prime software download page.
 +----------------------+--------------+-------------------------+---------------------+------------------------------------+
 ; Module Name          ; Elapsed Time ; Average Processors Used ; Peak Virtual Memory ; Total CPU Time (on all processors) ;
 +----------------------+--------------+-------------------------+---------------------+------------------------------------+
-; Analysis & Synthesis ; 00:00:19     ; 1.0                     ; 4903 MB             ; 00:00:33                           ;
-; Fitter               ; 00:12:26     ; 1.0                     ; 7559 MB             ; 01:16:53                           ;
-; Assembler            ; 00:00:15     ; 1.0                     ; 5241 MB             ; 00:00:09                           ;
-; Timing Analyzer      ; 00:00:10     ; 2.5                     ; 5459 MB             ; 00:00:19                           ;
-; EDA Netlist Writer   ; 00:00:01     ; 1.0                     ; 4775 MB             ; 00:00:02                           ;
-; Total                ; 00:13:11     ; --                      ; --                  ; 01:17:56                           ;
+; Analysis & Synthesis ; 00:00:06     ; 1.0                     ; 4810 MB             ; 00:00:15                           ;
+; Fitter               ; 00:00:23     ; 1.0                     ; 7643 MB             ; 00:02:20                           ;
+; Assembler            ; 00:00:04     ; 1.0                     ; 5226 MB             ; 00:00:04                           ;
+; Timing Analyzer      ; 00:00:02     ; 1.1                     ; 5268 MB             ; 00:00:02                           ;
+; EDA Netlist Writer   ; 00:00:01     ; 1.0                     ; 4743 MB             ; 00:00:01                           ;
+; Total                ; 00:00:36     ; --                      ; --                  ; 00:02:42                           ;
 +----------------------+--------------+-------------------------+---------------------+------------------------------------+
 
 
