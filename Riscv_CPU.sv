@@ -1,12 +1,12 @@
 module Riscv_CPU (
     input clk,
-    input rst
-	 //output [31:0] out_alu_result,
-	 //output [6:0] hex0,
-	 //output [6:0] hex1,
-	 //output [6:0] hex2,
-	 //output [6:0] hex3,
-	 //output [6:0] hex4
+    input rst,
+	 output [31:0] out_alu_result,
+	 output [6:0] hex0,
+	 output [6:0] hex1,
+	 output [6:0] hex2,
+	 output [6:0] hex3,
+	 output [6:0] hex4
 );
 
 // ========== SEÑALES ENTRE ETAPAS ==========
@@ -19,7 +19,7 @@ module Riscv_CPU (
     
    // Decode (ID)
    wire [4:0] rs1, rs2, rd;
-   wire [31:0] rd1_data, rd2_data;
+   wire [31:0] rs1_data, rs2_data;
    wire [31:0] immediate;
    wire [6:0] opcode;
    wire [2:0] funct3;
@@ -103,8 +103,8 @@ module Riscv_CPU (
        .rd(rd),
        .wr_data(write_back_data),
        .wr_en(reg_write),
-       .rd1(rd1_data),
-       .rd2(rd2_data)
+       .rd1(rs1_data),
+       .rd2(rs2_data)
    );
     
    Imm_generator IMM_GEN (
@@ -132,11 +132,11 @@ module Riscv_CPU (
 // ========== ETAPA 3: EXECUTE (IE) ==========
     
 	// MUX para primer operando de ALU (PC para AUIPC)
-    assign alu_operand_a = auipc ? pc_out : rs1_data;
-	
+   assign alu_operand_a = auipc ? pc_out : rs1_data;
+	 
    // MUX para seleccionar segundo operando de la ALU (registro o inmediato)
    mux2to1 #(.WIDTH(32)) ALU_SRC_MUX (
-       .in0(rd2_data),      // Operando desde registro (R-type)
+       .in0(rs2_data),      // Operando desde registro (R-type)
        .in1(immediate),     // Operando inmediato (I-type)
        .sel(alu_src),
        .out(alu_operand_b)
@@ -192,7 +192,9 @@ module Riscv_CPU (
         .out(write_back_data)
     );
 	
-	/*wire [3:0] hex_d0;
+	assign out_alu_result = alu_result;
+	
+	wire [3:0] hex_d0;
 	wire [3:0] hex_d1;
 	wire [3:0] hex_d2;
 	wire [3:0] hex_d3;
@@ -223,15 +225,10 @@ module Riscv_CPU (
 	hex7seg result0 (
 		.hex_in(hex_d0),
 		.segments(hex0)
-	);*/
+	);
 	
 	// ========== MONITOR PARA DEPURACIÓN ==========
    always @(posedge clk) begin
-       if (!rst) begin
-           $display("======================");
-           $display("Ciclo | PC    | Instr    | Operación");
-           $display("------|-------|----------|----------");
-       end
        if (reg_write && rd != 0) begin
            $display("%5d | %5h | %8h | x%2d = %h", 
                     $time/2, pc_out, instruction, rd, alu_result);

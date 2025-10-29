@@ -12,65 +12,108 @@
 # 
 # vlog -sv -work work +incdir+C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM {C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/ALU_Module.sv}
 # Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
-# Start time: 17:54:56 on Oct 24,2025
+# Start time: 17:17:34 on Oct 29,2025
 # vlog -reportprogress 300 -sv -work work "+incdir+C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM" C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/ALU_Module.sv 
 # -- Compiling module ALU_Module
 # 
 # Top level modules:
 # 	ALU_Module
-# End time: 17:54:56 on Oct 24,2025, Elapsed time: 0:00:00
+# End time: 17:17:34 on Oct 29,2025, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # vlog -sv -work work +incdir+C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM {C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Program_Counter.sv}
 # Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
-# Start time: 17:54:56 on Oct 24,2025
+# Start time: 17:17:34 on Oct 29,2025
 # vlog -reportprogress 300 -sv -work work "+incdir+C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM" C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Program_Counter.sv 
 # -- Compiling module Program_Counter
 # 
 # Top level modules:
 # 	Program_Counter
-# End time: 17:54:56 on Oct 24,2025, Elapsed time: 0:00:00
+# End time: 17:17:34 on Oct 29,2025, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # vlog -sv -work work +incdir+C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM {C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Register_Unit.sv}
 # Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
-# Start time: 17:54:56 on Oct 24,2025
+# Start time: 17:17:34 on Oct 29,2025
 # vlog -reportprogress 300 -sv -work work "+incdir+C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM" C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Register_Unit.sv 
 # -- Compiling module Register_Unit
 # 
 # Top level modules:
 # 	Register_Unit
-# End time: 17:54:57 on Oct 24,2025, Elapsed time: 0:00:01
+# End time: 17:17:34 on Oct 29,2025, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # vlog -sv -work work +incdir+C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM {C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Imm_generator.sv}
 # Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
-# Start time: 17:54:57 on Oct 24,2025
+# Start time: 17:17:34 on Oct 29,2025
 # vlog -reportprogress 300 -sv -work work "+incdir+C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM" C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Imm_generator.sv 
 # -- Compiling module Imm_generator
 # 
 # Top level modules:
 # 	Imm_generator
-# End time: 17:54:57 on Oct 24,2025, Elapsed time: 0:00:00
+# End time: 17:17:34 on Oct 29,2025, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # vlog -sv -work work +incdir+C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM {C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Branch_Unit.sv}
 # Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
-# Start time: 17:54:57 on Oct 24,2025
+# Start time: 17:17:34 on Oct 29,2025
 # vlog -reportprogress 300 -sv -work work "+incdir+C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM" C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Branch_Unit.sv 
 # -- Compiling module Branch_Unit
 # 
 # Top level modules:
 # 	Branch_Unit
-# End time: 17:54:57 on Oct 24,2025, Elapsed time: 0:00:00
+# End time: 17:17:35 on Oct 29,2025, Elapsed time: 0:00:01
 # Errors: 0, Warnings: 0
 # vlog -sv -work work +incdir+C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM {C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Riscv_CPU.sv}
 # Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
-# Start time: 17:54:57 on Oct 24,2025
+# Start time: 17:17:35 on Oct 29,2025
 # vlog -reportprogress 300 -sv -work work "+incdir+C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM" C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Riscv_CPU.sv 
 # -- Compiling module Riscv_CPU
-# ** Error: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Riscv_CPU.sv(58): (vlog-2730) Undefined variable: 'rs1_data'.
-# End time: 17:54:57 on Oct 24,2025, Elapsed time: 0:00:00
-# Errors: 1, Warnings: 0
+# 
+# Top level modules:
+# 	Riscv_CPU
+# End time: 17:17:35 on Oct 29,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -sv -work work +incdir+C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM {C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/hex7seg.sv}
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 17:17:35 on Oct 29,2025
+# vlog -reportprogress 300 -sv -work work "+incdir+C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM" C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/hex7seg.sv 
+# -- Compiling module hex7seg
+# 
+# Top level modules:
+# 	hex7seg
+# End time: 17:17:35 on Oct 29,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -sv -work work +incdir+C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM {C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Control_Unit.sv}
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 17:17:35 on Oct 29,2025
+# vlog -reportprogress 300 -sv -work work "+incdir+C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM" C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Control_Unit.sv 
+# -- Compiling module Control_Unit
+# 
+# Top level modules:
+# 	Control_Unit
+# End time: 17:17:35 on Oct 29,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -sv -work work +incdir+C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM {C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Data_Memory.sv}
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 17:17:35 on Oct 29,2025
+# vlog -reportprogress 300 -sv -work work "+incdir+C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM" C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Data_Memory.sv 
+# -- Compiling module Data_Memory
+# ** Error: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Data_Memory.sv(26): (vlog-2110) Illegal reference to net "read_data".
+# ** Error: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Data_Memory.sv(27): (vlog-2110) Illegal reference to net "read_data".
+# ** Error: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Data_Memory.sv(28): (vlog-2110) Illegal reference to net "read_data".
+# ** Error: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Data_Memory.sv(29): (vlog-2110) Illegal reference to net "read_data".
+# ** Error: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Data_Memory.sv(35): (vlog-2110) Illegal reference to net "read_data".
+# ** Error: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Data_Memory.sv(36): (vlog-2110) Illegal reference to net "read_data".
+# ** Error: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Data_Memory.sv(41): (vlog-2110) Illegal reference to net "read_data".
+# ** Error: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Data_Memory.sv(46): (vlog-2110) Illegal reference to net "read_data".
+# ** Error: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Data_Memory.sv(47): (vlog-2110) Illegal reference to net "read_data".
+# ** Error: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Data_Memory.sv(48): (vlog-2110) Illegal reference to net "read_data".
+# ** Error: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Data_Memory.sv(49): (vlog-2110) Illegal reference to net "read_data".
+# ** Error: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Data_Memory.sv(55): (vlog-2110) Illegal reference to net "read_data".
+# ** Error: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Data_Memory.sv(56): (vlog-2110) Illegal reference to net "read_data".
+# ** Error: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Data_Memory.sv(60): (vlog-2110) Illegal reference to net "read_data".
+# ** Error: C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM/Data_Memory.sv(63): (vlog-2110) Illegal reference to net "read_data".
+# End time: 17:17:35 on Oct 29,2025, Elapsed time: 0:00:00
+# Errors: 15, Warnings: 0
 # ** Error: C:/intelFPGA/19.1/modelsim_ase/win32aloem/vlog failed.
-# Error in macro ./PC_run_msim_rtl_verilog.do line 13
+# Error in macro ./PC_run_msim_rtl_verilog.do line 16
 # C:/intelFPGA/19.1/modelsim_ase/win32aloem/vlog failed.
 #     while executing
 # "vlog -sv -work work +incdir+C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_SIM {C:/Users/maxim/Documents/U-6semestre/Arquitectura/PC_FPGA_S..."
-# ERROR: No extended dataflow license exists

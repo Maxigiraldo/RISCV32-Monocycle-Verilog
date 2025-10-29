@@ -11,7 +11,6 @@ module Register_Unit (
 );
 
     reg [31:0] registers [0:31];
-    integer i; // Usamos este 'i' en el bucle
     
     // Lectura asíncrona (combinacional)
     // x0 siempre retorna 0
@@ -22,7 +21,7 @@ module Register_Unit (
     always_ff @(posedge clk or negedge rst) begin
         if (!rst) begin
             // Reset activo-bajo: poner TODOS los registros a 0
-            for (i = 0; i < 32; i = i + 1) begin
+            for (integer i = 0; i < 32; i = i + 1) begin
                 registers[i] <= 32'b0;
             end
         end else if (wr_en && rd != 0) begin

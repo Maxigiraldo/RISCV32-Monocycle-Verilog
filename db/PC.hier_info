@@ -1,6 +1,73 @@
 |Riscv_CPU
 clk => clk.IN3
 rst => rst.IN2
+out_alu_result[0] <= alu_result[0].DB_MAX_OUTPUT_PORT_TYPE
+out_alu_result[1] <= alu_result[1].DB_MAX_OUTPUT_PORT_TYPE
+out_alu_result[2] <= alu_result[2].DB_MAX_OUTPUT_PORT_TYPE
+out_alu_result[3] <= alu_result[3].DB_MAX_OUTPUT_PORT_TYPE
+out_alu_result[4] <= alu_result[4].DB_MAX_OUTPUT_PORT_TYPE
+out_alu_result[5] <= alu_result[5].DB_MAX_OUTPUT_PORT_TYPE
+out_alu_result[6] <= alu_result[6].DB_MAX_OUTPUT_PORT_TYPE
+out_alu_result[7] <= alu_result[7].DB_MAX_OUTPUT_PORT_TYPE
+out_alu_result[8] <= alu_result[8].DB_MAX_OUTPUT_PORT_TYPE
+out_alu_result[9] <= alu_result[9].DB_MAX_OUTPUT_PORT_TYPE
+out_alu_result[10] <= alu_result[10].DB_MAX_OUTPUT_PORT_TYPE
+out_alu_result[11] <= alu_result[11].DB_MAX_OUTPUT_PORT_TYPE
+out_alu_result[12] <= alu_result[12].DB_MAX_OUTPUT_PORT_TYPE
+out_alu_result[13] <= alu_result[13].DB_MAX_OUTPUT_PORT_TYPE
+out_alu_result[14] <= alu_result[14].DB_MAX_OUTPUT_PORT_TYPE
+out_alu_result[15] <= alu_result[15].DB_MAX_OUTPUT_PORT_TYPE
+out_alu_result[16] <= alu_result[16].DB_MAX_OUTPUT_PORT_TYPE
+out_alu_result[17] <= alu_result[17].DB_MAX_OUTPUT_PORT_TYPE
+out_alu_result[18] <= alu_result[18].DB_MAX_OUTPUT_PORT_TYPE
+out_alu_result[19] <= alu_result[19].DB_MAX_OUTPUT_PORT_TYPE
+out_alu_result[20] <= alu_result[20].DB_MAX_OUTPUT_PORT_TYPE
+out_alu_result[21] <= alu_result[21].DB_MAX_OUTPUT_PORT_TYPE
+out_alu_result[22] <= alu_result[22].DB_MAX_OUTPUT_PORT_TYPE
+out_alu_result[23] <= alu_result[23].DB_MAX_OUTPUT_PORT_TYPE
+out_alu_result[24] <= alu_result[24].DB_MAX_OUTPUT_PORT_TYPE
+out_alu_result[25] <= alu_result[25].DB_MAX_OUTPUT_PORT_TYPE
+out_alu_result[26] <= alu_result[26].DB_MAX_OUTPUT_PORT_TYPE
+out_alu_result[27] <= alu_result[27].DB_MAX_OUTPUT_PORT_TYPE
+out_alu_result[28] <= alu_result[28].DB_MAX_OUTPUT_PORT_TYPE
+out_alu_result[29] <= alu_result[29].DB_MAX_OUTPUT_PORT_TYPE
+out_alu_result[30] <= alu_result[30].DB_MAX_OUTPUT_PORT_TYPE
+out_alu_result[31] <= alu_result[31].DB_MAX_OUTPUT_PORT_TYPE
+hex0[0] <= hex7seg:result0.segments
+hex0[1] <= hex7seg:result0.segments
+hex0[2] <= hex7seg:result0.segments
+hex0[3] <= hex7seg:result0.segments
+hex0[4] <= hex7seg:result0.segments
+hex0[5] <= hex7seg:result0.segments
+hex0[6] <= hex7seg:result0.segments
+hex1[0] <= hex7seg:result1.segments
+hex1[1] <= hex7seg:result1.segments
+hex1[2] <= hex7seg:result1.segments
+hex1[3] <= hex7seg:result1.segments
+hex1[4] <= hex7seg:result1.segments
+hex1[5] <= hex7seg:result1.segments
+hex1[6] <= hex7seg:result1.segments
+hex2[0] <= hex7seg:result2.segments
+hex2[1] <= hex7seg:result2.segments
+hex2[2] <= hex7seg:result2.segments
+hex2[3] <= hex7seg:result2.segments
+hex2[4] <= hex7seg:result2.segments
+hex2[5] <= hex7seg:result2.segments
+hex2[6] <= hex7seg:result2.segments
+hex3[0] <= hex7seg:result3.segments
+hex3[1] <= hex7seg:result3.segments
+hex3[2] <= hex7seg:result3.segments
+hex3[3] <= hex7seg:result3.segments
+hex3[4] <= hex7seg:result3.segments
+hex3[5] <= hex7seg:result3.segments
+hex3[6] <= hex7seg:result3.segments
+hex4[0] <= hex7seg:result4.segments
+hex4[1] <= hex7seg:result4.segments
+hex4[2] <= hex7seg:result4.segments
+hex4[3] <= hex7seg:result4.segments
+hex4[4] <= hex7seg:result4.segments
+hex4[5] <= hex7seg:result4.segments
+hex4[6] <= hex7seg:result4.segments
 
 
 |Riscv_CPU|mux4to1:PC_MUX
@@ -5927,5 +5994,75 @@ out[28] <= Mux3.DB_MAX_OUTPUT_PORT_TYPE
 out[29] <= Mux2.DB_MAX_OUTPUT_PORT_TYPE
 out[30] <= Mux1.DB_MAX_OUTPUT_PORT_TYPE
 out[31] <= Mux0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|Riscv_CPU|hex7seg:result4
+hex_in[0] => Decoder0.IN3
+hex_in[1] => Decoder0.IN2
+hex_in[2] => Decoder0.IN1
+hex_in[3] => Decoder0.IN0
+segments[0] <= WideOr6.DB_MAX_OUTPUT_PORT_TYPE
+segments[1] <= WideOr5.DB_MAX_OUTPUT_PORT_TYPE
+segments[2] <= WideOr4.DB_MAX_OUTPUT_PORT_TYPE
+segments[3] <= WideOr3.DB_MAX_OUTPUT_PORT_TYPE
+segments[4] <= WideOr2.DB_MAX_OUTPUT_PORT_TYPE
+segments[5] <= WideOr1.DB_MAX_OUTPUT_PORT_TYPE
+segments[6] <= WideOr0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|Riscv_CPU|hex7seg:result3
+hex_in[0] => Decoder0.IN3
+hex_in[1] => Decoder0.IN2
+hex_in[2] => Decoder0.IN1
+hex_in[3] => Decoder0.IN0
+segments[0] <= WideOr6.DB_MAX_OUTPUT_PORT_TYPE
+segments[1] <= WideOr5.DB_MAX_OUTPUT_PORT_TYPE
+segments[2] <= WideOr4.DB_MAX_OUTPUT_PORT_TYPE
+segments[3] <= WideOr3.DB_MAX_OUTPUT_PORT_TYPE
+segments[4] <= WideOr2.DB_MAX_OUTPUT_PORT_TYPE
+segments[5] <= WideOr1.DB_MAX_OUTPUT_PORT_TYPE
+segments[6] <= WideOr0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|Riscv_CPU|hex7seg:result2
+hex_in[0] => Decoder0.IN3
+hex_in[1] => Decoder0.IN2
+hex_in[2] => Decoder0.IN1
+hex_in[3] => Decoder0.IN0
+segments[0] <= WideOr6.DB_MAX_OUTPUT_PORT_TYPE
+segments[1] <= WideOr5.DB_MAX_OUTPUT_PORT_TYPE
+segments[2] <= WideOr4.DB_MAX_OUTPUT_PORT_TYPE
+segments[3] <= WideOr3.DB_MAX_OUTPUT_PORT_TYPE
+segments[4] <= WideOr2.DB_MAX_OUTPUT_PORT_TYPE
+segments[5] <= WideOr1.DB_MAX_OUTPUT_PORT_TYPE
+segments[6] <= WideOr0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|Riscv_CPU|hex7seg:result1
+hex_in[0] => Decoder0.IN3
+hex_in[1] => Decoder0.IN2
+hex_in[2] => Decoder0.IN1
+hex_in[3] => Decoder0.IN0
+segments[0] <= WideOr6.DB_MAX_OUTPUT_PORT_TYPE
+segments[1] <= WideOr5.DB_MAX_OUTPUT_PORT_TYPE
+segments[2] <= WideOr4.DB_MAX_OUTPUT_PORT_TYPE
+segments[3] <= WideOr3.DB_MAX_OUTPUT_PORT_TYPE
+segments[4] <= WideOr2.DB_MAX_OUTPUT_PORT_TYPE
+segments[5] <= WideOr1.DB_MAX_OUTPUT_PORT_TYPE
+segments[6] <= WideOr0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|Riscv_CPU|hex7seg:result0
+hex_in[0] => Decoder0.IN3
+hex_in[1] => Decoder0.IN2
+hex_in[2] => Decoder0.IN1
+hex_in[3] => Decoder0.IN0
+segments[0] <= WideOr6.DB_MAX_OUTPUT_PORT_TYPE
+segments[1] <= WideOr5.DB_MAX_OUTPUT_PORT_TYPE
+segments[2] <= WideOr4.DB_MAX_OUTPUT_PORT_TYPE
+segments[3] <= WideOr3.DB_MAX_OUTPUT_PORT_TYPE
+segments[4] <= WideOr2.DB_MAX_OUTPUT_PORT_TYPE
+segments[5] <= WideOr1.DB_MAX_OUTPUT_PORT_TYPE
+segments[6] <= WideOr0.DB_MAX_OUTPUT_PORT_TYPE
 
 
